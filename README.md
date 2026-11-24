@@ -16,4 +16,17 @@ npm run lint
 npm run build
 ```
 
-React 19, TypeScript, Vite. Стилізація: SCSS + BEM.
+React 19, TypeScript, React Router, Vite. Стилізація: SCSS + BEM.
+
+## Структура
+
+Код організовано за технічною відповідальністю: `pages` — сторінки,
+`components` — спільні елементи інтерфейсу, `types` — моделі даних,
+`data` — початковий набір міст, `styles` — стилі SCSS.
+
+Маршрути: `/destinations`, `/destinations/:cityId`, `/saved`, `/trips`,
+`/trips/:tripId`. Пошук, країна, сортування та сторінка результатів
+зберігаються в query-параметрах URL.
+
+Наразі каталог працює з початковим набором міст. Підключення API,
+збереження міст і керування подорожами ще не реалізовані.
