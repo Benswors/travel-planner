@@ -1,5 +1,6 @@
 import { http, HttpError } from '../api/http'
 import { popularCityIds } from '../data/popularCities'
+import { normalizeCountry } from '../data/countries'
 import type { City } from '../types/city'
 
 interface GeocodingCity {
@@ -35,7 +36,11 @@ function toCity(result: GeocodingCity): City {
 }
 
 export const cityRepository = {
-  async search(query: string, signal?: AbortSignal): Promise<City[]> {
+  async search(
+    query: string,
+    country: string,
+    signal?: AbortSignal,
+  ): Promise<City[]> {
     const name = query.trim()
 
     if (name.length < 2) return []
@@ -44,9 +49,12 @@ export const cityRepository = {
     url.searchParams.set('name', name)
     url.searchParams.set('count', '100')
     url.searchParams.set('language', 'uk')
+    if (country) url.searchParams.set('countryCode', country)
 
     const response = await http<GeocodingSearchResponse>(url, signal)
-    return (response.results ?? []).map(toCity)
+    return (response.results ?? [])
+      .filter((result) => normalizeCountry(result.country_code ?? ''))
+      .map(toCity)
   },
 
   async getById(id: number, signal?: AbortSignal): Promise<City> {
@@ -57,7 +65,7 @@ export const cityRepository = {
     try {
       const response = await http<GeocodingCity>(url, signal)
 
-      if (!response?.id) {
+      if (!response?.id || !normalizeCountry(response.country_code ?? '')) {
         throw new HttpError(404, 'Місто не знайдено.')
       }
 

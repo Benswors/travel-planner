@@ -1,13 +1,13 @@
 import { useQuery } from '@tanstack/react-query'
 import { cityRepository } from '../repositories/cityRepository'
 
-export function useCities(query: string) {
+export function useCities(query: string, country: string) {
   const name = query.trim()
 
   return useQuery({
-    queryKey: ['cities', 'search', name],
+    queryKey: ['cities', 'search', name, name ? country : ''],
     queryFn: ({ signal }) => name
-      ? cityRepository.search(name, signal)
+      ? cityRepository.search(name, country, signal)
       : cityRepository.getPopular(signal),
   })
 }

@@ -1,68 +1,46 @@
 import { Luggage } from 'lucide-react'
-import { Link, useSearchParams } from 'react-router'
+import { useEffect } from 'react'
+import { Link } from 'react-router'
 import CityCard from '../components/CityCard'
 import CitySearchForm from '../components/CitySearchForm'
 import EmptyState from '../components/EmptyState'
 import Pagination from '../components/Pagination'
 import RequestState from '../components/RequestState'
 import { useCities } from '../queries/cities'
+import { countries } from '../data/countries'
+import { useCityFilters } from '../hooks/useCityFilters'
 
 const pageSize = 6
 
 export default function DestinationsPage() {
-  const [searchParams, setSearchParams] = useSearchParams()
-  const query = searchParams.get('q') ?? ''
-  const country = searchParams.get('country') ?? ''
-  const sort = searchParams.get('sort') === 'population' ? 'population' : 'name'
-  const citiesQuery = useCities(query)
+  const {
+    query,
+    country,
+    sort,
+    page: requestedPage,
+    updateFilter,
+    changePage,
+  } = useCityFilters()
+  const citiesQuery = useCities(query, country)
   const cities = citiesQuery.data ?? []
-
-  const countries = cities
-    .map((city) => ({ code: city.countryCode, name: city.country }))
-    .filter((item, index, items) =>
-      item.code && items.findIndex((country) => country.code === item.code) === index,
-    )
-    .sort((first, second) => first.name.localeCompare(second.name, 'uk'))
 
   const filteredCities = cities
     .filter((city) => !country || city.countryCode === country)
     .sort((first, second) =>
       sort === 'population'
         ? (second.population ?? 0) - (first.population ?? 0)
-        : first.name.localeCompare(second.name, 'uk'),
+        : first.name.localeCompare(second.name, 'uk') || first.id - second.id,
     )
 
   const totalPages = Math.max(1, Math.ceil(filteredCities.length / pageSize))
-  const requestedPage = Number(searchParams.get('page'))
-  const page = Number.isInteger(requestedPage)
-    ? Math.min(Math.max(1, requestedPage), totalPages)
-    : 1
+  const page = Math.min(requestedPage, totalPages)
   const visibleCities = filteredCities.slice((page - 1) * pageSize, page * pageSize)
 
-  function updateFilter(key: string, value: string) {
-    const next = new URLSearchParams(searchParams)
-    next.delete('page')
-
-    if (value && !(key === 'sort' && value === 'name')) {
-      next.set(key, value)
-    } else {
-      next.delete(key)
+  useEffect(() => {
+    if (citiesQuery.isSuccess && requestedPage !== page) {
+      changePage(page, true)
     }
-
-    setSearchParams(next)
-  }
-
-  function changePage(nextPage: number) {
-    const next = new URLSearchParams(searchParams)
-
-    if (nextPage === 1) {
-      next.delete('page')
-    } else {
-      next.set('page', String(nextPage))
-    }
-
-    setSearchParams(next)
-  }
+  }, [citiesQuery.isSuccess, requestedPage, page, changePage])
 
   return (
     <>
@@ -123,7 +101,7 @@ export default function DestinationsPage() {
             <Pagination
               page={page}
               totalPages={totalPages}
-              onPageChange={changePage}
+              onPageChange={(nextPage) => changePage(nextPage)}
             />
           )}
         </section>
