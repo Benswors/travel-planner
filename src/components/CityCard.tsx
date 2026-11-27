@@ -1,6 +1,7 @@
-import { Building2, Heart, Plus, Users } from 'lucide-react'
+import { Building2, Plus, Users } from 'lucide-react'
 import { Link } from 'react-router'
 import type { City } from '../types/city'
+import SaveCityButton from './SaveCityButton'
 
 interface CityCardProps {
   city: City
@@ -21,14 +22,7 @@ export default function CityCard({ city }: CityCardProps) {
           <p className="city-card__country">{city.country}</p>
         </div>
 
-        <button
-          className="city-card__save"
-          type="button"
-          aria-label={`Зберегти: ${city.name}`}
-          disabled
-        >
-          <Heart size={23} strokeWidth={1.7} aria-hidden="true" />
-        </button>
+        <SaveCityButton city={city} />
       </div>
 
       <p className="city-card__population">

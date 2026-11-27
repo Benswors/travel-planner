@@ -6,6 +6,7 @@ import RequestState from '../components/RequestState'
 import { HttpError } from '../api/http'
 import { useCity } from '../queries/cities'
 import CityWeather from '../components/CityWeather'
+import SaveCityButton from '../components/SaveCityButton'
 
 export default function CityDetailsPage() {
   const { cityId } = useParams()
@@ -46,6 +47,7 @@ export default function CityDetailsPage() {
           <div className="city-details__heading">
             <Building2 size={26} aria-hidden="true" />
             <h2>Про місто</h2>
+            <SaveCityButton city={city} />
           </div>
 
           <dl className="city-details__facts">
