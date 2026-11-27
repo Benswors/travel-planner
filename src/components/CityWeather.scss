@@ -1,0 +1,45 @@
+.city-weather {
+  margin-top: 24px;
+
+  &__description {
+    margin-block: 10px 22px;
+    color: #586780;
+    font-size: 0.875rem;
+  }
+
+  &__days {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));
+    gap: 10px;
+  }
+
+  &__day {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    padding: 14px 6px;
+    border: 1px solid #dce3ef;
+    border-radius: 10px;
+    background: #f4f6fb;
+    font-size: 0.875rem;
+    text-align: center;
+
+    > svg {
+      color: #365bee;
+    }
+  }
+
+  &__condition {
+    flex: 1;
+    color: #586780;
+  }
+
+  &__source {
+    display: inline-block;
+    margin-top: 20px;
+    color: #284ac7;
+    font-size: 0.875rem;
+  }
+}

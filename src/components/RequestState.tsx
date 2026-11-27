@@ -2,12 +2,14 @@ interface RequestStateProps {
   isPending: boolean
   isPaused: boolean
   onRetry: () => void
+  loadingMessage?: string
 }
 
 export default function RequestState({
   isPending,
   isPaused,
   onRetry,
+  loadingMessage = 'Отримуємо інформацію про міста.',
 }: RequestStateProps) {
   const title = isPaused
     ? 'Немає з’єднання'
@@ -25,7 +27,7 @@ export default function RequestState({
         {isPaused
           ? 'Завантаження продовжиться після відновлення з’єднання.'
           : isPending
-            ? 'Отримуємо інформацію про міста.'
+            ? loadingMessage
             : 'Перевір з’єднання з інтернетом і повтори спробу.'}
       </p>
       {!isPending && !isPaused && (

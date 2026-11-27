@@ -5,6 +5,7 @@ import PageHeader from '../components/PageHeader'
 import RequestState from '../components/RequestState'
 import { HttpError } from '../api/http'
 import { useCity } from '../queries/cities'
+import CityWeather from '../components/CityWeather'
 
 export default function CityDetailsPage() {
   const { cityId } = useParams()
@@ -81,6 +82,7 @@ export default function CityDetailsPage() {
             </div>
           </dl>
         </section>
+        <CityWeather city={city} />
       </div>
     )
   }
