@@ -4,33 +4,31 @@ import CityCard from '../components/CityCard'
 import CitySearchForm from '../components/CitySearchForm'
 import EmptyState from '../components/EmptyState'
 import Pagination from '../components/Pagination'
-import { cities } from '../data/cities'
+import RequestState from '../components/RequestState'
+import { useCities } from '../queries/cities'
 
 const pageSize = 6
-
-const countries = cities
-  .map((city) => ({ code: city.countryCode, name: city.country }))
-  .filter((item, index, items) =>
-    items.findIndex((country) => country.code === item.code) === index,
-  )
-  .sort((first, second) => first.name.localeCompare(second.name, 'uk'))
 
 export default function DestinationsPage() {
   const [searchParams, setSearchParams] = useSearchParams()
   const query = searchParams.get('q') ?? ''
   const country = searchParams.get('country') ?? ''
   const sort = searchParams.get('sort') === 'population' ? 'population' : 'name'
+  const citiesQuery = useCities(query)
+  const cities = citiesQuery.data ?? []
+
+  const countries = cities
+    .map((city) => ({ code: city.countryCode, name: city.country }))
+    .filter((item, index, items) =>
+      item.code && items.findIndex((country) => country.code === item.code) === index,
+    )
+    .sort((first, second) => first.name.localeCompare(second.name, 'uk'))
 
   const filteredCities = cities
-    .filter((city) => {
-      const text = `${city.name} ${city.country}`.toLocaleLowerCase('uk')
-      const matchesQuery = text.includes(query.trim().toLocaleLowerCase('uk'))
-      const matchesCountry = !country || city.countryCode === country
-      return matchesQuery && matchesCountry
-    })
+    .filter((city) => !country || city.countryCode === country)
     .sort((first, second) =>
       sort === 'population'
-        ? second.population - first.population
+        ? (second.population ?? 0) - (first.population ?? 0)
         : first.name.localeCompare(second.name, 'uk'),
     )
 
@@ -92,11 +90,21 @@ export default function DestinationsPage() {
           <div className="destinations__heading">
             <h2 id="cities-title">Міста</h2>
             <p className="destinations__count" role="status">
-              Знайдено: {filteredCities.length}
+              {citiesQuery.isPending
+                ? 'Завантаження…'
+                : citiesQuery.isError
+                  ? 'Дані недоступні'
+                  : `Знайдено: ${filteredCities.length}`}
             </p>
           </div>
 
-          {visibleCities.length ? (
+          {citiesQuery.isPending || citiesQuery.isError ? (
+            <RequestState
+              isPending={citiesQuery.isPending}
+              isPaused={citiesQuery.fetchStatus === 'paused'}
+              onRetry={() => { void citiesQuery.refetch() }}
+            />
+          ) : visibleCities.length ? (
             <div className="city-grid">
               {visibleCities.map((city) => (
                 <CityCard key={city.id} city={city} />
@@ -111,11 +119,13 @@ export default function DestinationsPage() {
             />
           )}
 
-          <Pagination
-            page={page}
-            totalPages={totalPages}
-            onPageChange={changePage}
-          />
+          {citiesQuery.isSuccess && (
+            <Pagination
+              page={page}
+              totalPages={totalPages}
+              onPageChange={changePage}
+            />
+          )}
         </section>
 
         <section className="trip-banner">

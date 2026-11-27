@@ -4,7 +4,7 @@ export interface City {
   country: string
   countryCode: string
   region: string
-  population: number
+  population: number | null
   latitude: number
   longitude: number
   timezone: string

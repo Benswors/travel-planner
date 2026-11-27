@@ -34,7 +34,7 @@ export default function CitySearchForm({
   return (
     <form className="city-search" onSubmit={handleSubmit} role="search">
       <label className="field city-search__query">
-        <span className="field__label">Місто або країна</span>
+        <span className="field__label">Назва міста</span>
         <span className="city-search__input-wrap">
           <Search size={20} aria-hidden="true" />
           <input
@@ -45,6 +45,7 @@ export default function CitySearchForm({
             defaultValue={query}
             placeholder="Наприклад, Прага"
             maxLength={100}
+            minLength={2}
           />
         </span>
       </label>

@@ -33,7 +33,9 @@ export default function CityCard({ city }: CityCardProps) {
 
       <p className="city-card__population">
         <Users size={19} strokeWidth={1.7} aria-hidden="true" />
-        {new Intl.NumberFormat('uk-UA').format(city.population)} осіб
+        {city.population === null
+          ? 'Населення не вказано'
+          : `${new Intl.NumberFormat('uk-UA').format(city.population)} осіб`}
       </p>
 
       <div className="city-card__actions">
