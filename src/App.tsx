@@ -6,6 +6,7 @@ import NotFoundPage from './pages/NotFoundPage'
 import SavedPage from './pages/SavedPage'
 import TripDetailsPage from './pages/TripDetailsPage'
 import TripsPage from './pages/TripsPage'
+import TripFormDialog from './components/TripFormDialog'
 
 export default function App() {
   return (
@@ -16,7 +17,10 @@ export default function App() {
           <Route path="destinations" element={<DestinationsPage />} />
           <Route path="destinations/:cityId" element={<CityDetailsPage />} />
           <Route path="saved" element={<SavedPage />} />
-          <Route path="trips" element={<TripsPage />} />
+          <Route path="trips" element={<TripsPage />}>
+            <Route path="new" element={<TripFormDialog />} />
+            <Route path=":tripId/edit" element={<TripFormDialog />} />
+          </Route>
           <Route path="trips/:tripId" element={<TripDetailsPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Route>
