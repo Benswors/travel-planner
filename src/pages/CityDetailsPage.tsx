@@ -1,3 +1,4 @@
+import AddStopButton from '../components/AddStopButton'
 import { Building2, Globe, MapPin, Users } from 'lucide-react'
 import { Link, useParams } from 'react-router'
 import EmptyState from '../components/EmptyState'
@@ -84,6 +85,9 @@ export default function CityDetailsPage() {
             </div>
           </dl>
         </section>
+        <div className="add-stop-action">
+          <AddStopButton city={city} />
+        </div>
         <CityWeather city={city} />
       </div>
     )

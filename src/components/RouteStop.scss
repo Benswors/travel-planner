@@ -1,0 +1,40 @@
+.route-stop {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  margin-top: 16px;
+  padding: 20px;
+  border: 1px solid #dce3ef;
+  border-radius: 12px;
+  background: #fff;
+
+  &__number {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: #eaf0ff;
+    color: #365bee;
+  }
+
+  &__content {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+
+    h3 {
+      font-size: 1.1rem;
+    }
+
+    p {
+      margin-top: 8px;
+      color: #586780;
+    }
+  }
+
+  &__note {
+    white-space: pre-wrap;
+  }
+}

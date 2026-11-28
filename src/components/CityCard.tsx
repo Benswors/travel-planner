@@ -1,4 +1,5 @@
-import { Building2, Plus, Users } from 'lucide-react'
+import AddStopButton from './AddStopButton'
+import { Building2, Users } from 'lucide-react'
 import { Link } from 'react-router'
 import type { City } from '../types/city'
 import SaveCityButton from './SaveCityButton'
@@ -36,10 +37,7 @@ export default function CityCard({ city }: CityCardProps) {
         <Link className="button" to={`/destinations/${city.id}`}>
           Детальніше
         </Link>
-        <button className="button button--primary" type="button" disabled>
-          <Plus size={17} aria-hidden="true" />
-          До подорожі
-        </button>
+        <AddStopButton city={city} />
       </div>
     </article>
   )

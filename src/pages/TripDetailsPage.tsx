@@ -1,4 +1,6 @@
-import { Link, useParams } from 'react-router'
+import AddStopButton from '../components/AddStopButton'
+import RouteStop from '../components/RouteStop'
+import { Link, useLocation, useParams } from 'react-router'
 import DeleteTripButton from '../components/DeleteTripButton'
 import EmptyState from '../components/EmptyState'
 import PageHeader from '../components/PageHeader'
@@ -9,6 +11,8 @@ import './TripDetailsPage.scss'
 
 export default function TripDetailsPage() {
   const { tripId } = useParams()
+  const location = useLocation()
+  const notice = location.state?.notice
   const tripQuery = useTrip(tripId)
   const trip = tripQuery.data
 
@@ -33,7 +37,9 @@ export default function TripDetailsPage() {
               Редагувати
             </Link>
             <DeleteTripButton trip={trip} />
+            <AddStopButton tripId={trip.id} />
           </div>
+          {typeof notice === 'string' && <p role="status">{notice}</p>}
           <section className="city-details">
             <h2>План подорожі</h2>
             <dl className="city-details__facts">
@@ -52,6 +58,9 @@ export default function TripDetailsPage() {
               </p>
             )}
           </section>
+          {trip.stops.map((stop, index) => (
+            <RouteStop key={stop.id} stop={stop} index={index} />
+          ))}
         </>
       ) : (
         <EmptyState

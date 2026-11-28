@@ -1,5 +1,8 @@
+import { createTripStopSchema } from '../schemas/tripStop'
+import { createTripSchema } from '../schemas/trip'
+import { tripDuration } from '../utils/tripDates'
 import { withTripDatabase } from '../storage/tripDatabase'
-import type { Trip, TripInput } from '../types/trip'
+import type { Trip, TripInput, TripStopInput } from '../types/trip'
 
 async function changeTrip(
   id: string,
@@ -65,12 +68,25 @@ export const tripRepository = {
   },
 
   update(id: string, input: TripInput): Promise<Trip> {
-    return changeTrip(id, (trip) => ({
-      ...trip,
-      name: input.name.trim(),
-      startDate: input.startDate,
-      endDate: input.endDate,
-    }))
+    return changeTrip(id, (trip) => {
+      const minimumDays = Math.max(1, ...trip.stops.map((stop) => stop.day))
+      const parsed = createTripSchema(minimumDays).safeParse(input)
+      if (!parsed.success) throw new Error(parsed.error.issues[0].message)
+      return { ...trip, ...parsed.data }
+    })
+  },
+
+  addStop(id: string, input: TripStopInput): Promise<Trip> {
+    return changeTrip(id, (trip) => {
+      const maximumDay = tripDuration(trip.startDate, trip.endDate)
+      const parsed = createTripStopSchema(maximumDay).safeParse(input)
+      if (!parsed.success) throw new Error(parsed.error.issues[0].message)
+
+      return {
+        ...trip,
+        stops: [...trip.stops, { ...parsed.data, id: crypto.randomUUID() }],
+      }
+    })
   },
 
   delete(id: string): Promise<void> {
