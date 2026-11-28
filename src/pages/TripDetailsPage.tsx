@@ -59,7 +59,7 @@ export default function TripDetailsPage() {
             )}
           </section>
           {trip.stops.map((stop, index) => (
-            <RouteStop key={stop.id} stop={stop} index={index} />
+            <RouteStop trip={trip} key={stop.id} stop={stop} index={index} />
           ))}
         </>
       ) : (

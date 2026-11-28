@@ -65,3 +65,29 @@ export function useAddStop() {
     },
   })
 }
+
+export type StopChange =
+  | { type: 'update'; stopId: string; input: TripStopInput }
+  | { type: 'delete'; stopId: string }
+  | { type: 'move'; stopId: string; direction: -1 | 1 }
+
+export function useChangeStop(tripId: string) {
+  const queryClient = useQueryClient()
+
+  return useMutation({
+    mutationFn: (change: StopChange) => {
+      switch (change.type) {
+        case 'update':
+          return tripRepository.updateStop(tripId, change.stopId, change.input)
+        case 'delete':
+          return tripRepository.deleteStop(tripId, change.stopId)
+        case 'move':
+          return tripRepository.moveStop(tripId, change.stopId, change.direction)
+      }
+    },
+    onSuccess: async (trip) => {
+      queryClient.setQueryData(tripKeys.detail(trip.id), trip)
+      await queryClient.invalidateQueries({ queryKey: tripKeys.list })
+    },
+  })
+}

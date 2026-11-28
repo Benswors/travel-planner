@@ -1,0 +1,21 @@
+.stop-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+
+  > .button {
+    font-size: 0.875rem;
+  }
+
+  &__error {
+    margin-top: 12px;
+    color: #b93847;
+    font-size: 0.875rem;
+  }
+}
+
+.route-stop__content .stop-actions__error,
+.route-stop__content .trip-form__error {
+  color: #b93847;
+}

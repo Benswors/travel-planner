@@ -1,15 +1,17 @@
+import type { City } from '../types/city'
 import { useEffect, useId, useState } from 'react'
 import { useCities } from '../queries/cities'
 import RequestState from './RequestState'
 
 interface CityPickerProps {
   value: number
+  initialCity?: City
   error?: string
   onChange: (id: number) => void
   onBlur: () => void
 }
 
-export default function CityPicker({ value, error, onChange, onBlur }: CityPickerProps) {
+export default function CityPicker({ value, initialCity, error, onChange, onBlur }: CityPickerProps) {
   const id = useId()
   const [search, setSearch] = useState('')
   const [query, setQuery] = useState('')
@@ -53,6 +55,10 @@ export default function CityPicker({ value, error, onChange, onBlur }: CityPicke
             aria-describedby={error ? `${id}-error` : undefined}
           >
             <option value={0}>{waiting ? 'Завантаження…' : 'Обери місто'}</option>
+            {initialCity && value === initialCity.id
+              && !cities.data?.some((city) => city.id === initialCity.id) && (
+              <option value={initialCity.id}>{initialCity.name}, {initialCity.country}</option>
+            )}
             {!waiting && cities.data?.map((city) => (
               <option key={city.id} value={city.id}>
                 {[city.name, city.country, city.region].filter(Boolean).join(', ')}

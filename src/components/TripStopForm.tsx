@@ -4,7 +4,7 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { createTripStopSchema } from '../schemas/tripStop'
 import { tripDuration } from '../utils/tripDates'
 import type { City } from '../types/city'
-import type { Trip, TripStopInput } from '../types/trip'
+import type { Trip, TripStop, TripStopInput } from '../types/trip'
 import CityPicker from './CityPicker'
 import './TripForm.scss'
 
@@ -12,6 +12,8 @@ interface TripStopFormProps {
   trips: Trip[]
   initialTripId?: string
   city?: City
+  initialStop?: TripStop
+  initialCity?: City
   busy: boolean
   error?: string
   onSubmit: (tripId: string, input: TripStopInput) => Promise<void>
@@ -19,7 +21,7 @@ interface TripStopFormProps {
 }
 
 export default function TripStopForm({
-  trips, initialTripId, city, busy, error, onSubmit, onCancel,
+  trips, initialTripId, city, initialStop, initialCity, busy, error, onSubmit, onCancel,
 }: TripStopFormProps) {
   const id = useId()
   const [tripId, setTripId] = useState(initialTripId ?? trips[0].id)
@@ -27,7 +29,11 @@ export default function TripStopForm({
   const maximumDay = trip ? tripDuration(trip.startDate, trip.endDate) : 1
   const { register, control, handleSubmit, formState: { errors, isSubmitting } } = useForm<TripStopInput>({
     resolver: zodResolver(createTripStopSchema(maximumDay)),
-    defaultValues: { cityId: city?.id ?? 0, day: 1, note: '' },
+    defaultValues: {
+      cityId: initialStop?.cityId ?? city?.id ?? 0,
+      day: initialStop?.day ?? 1,
+      note: initialStop?.note ?? '',
+    },
   })
   const pending = busy || isSubmitting
 
@@ -39,6 +45,7 @@ export default function TripStopForm({
           <select
             className="field__input"
             value={tripId}
+            disabled={!!initialStop}
             onChange={(event) => setTripId(event.target.value)}
           >
             {trips.map((item) => <option value={item.id} key={item.id}>{item.name}</option>)}
@@ -53,6 +60,7 @@ export default function TripStopForm({
             render={({ field }) => (
               <CityPicker
                 value={field.value}
+                initialCity={initialCity}
                 onChange={field.onChange}
                 onBlur={field.onBlur}
                 error={errors.cityId?.message}
@@ -99,7 +107,7 @@ export default function TripStopForm({
         <div className="trip-form__actions">
           <button className="button" type="button" onClick={onCancel}>Скасувати</button>
           <button className="button button--primary" type="submit" disabled={!trip}>
-            {pending ? 'Збереження…' : 'Додати зупинку'}
+            {pending ? 'Збереження…' : initialStop ? 'Зберегти зміни' : 'Додати зупинку'}
           </button>
         </div>
       </fieldset>

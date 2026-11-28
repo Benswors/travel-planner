@@ -31,6 +31,12 @@ async function changeTrip(
   })
 }
 
+function findStopIndex(trip: Trip, stopId: string): number {
+  const index = trip.stops.findIndex((stop) => stop.id === stopId)
+  if (index === -1) throw new Error('Зупинку не знайдено. Онови сторінку.')
+  return index
+}
+
 export const tripRepository = {
   getAll(): Promise<Trip[]> {
     return withTripDatabase(async (database) => {
@@ -86,6 +92,40 @@ export const tripRepository = {
         ...trip,
         stops: [...trip.stops, { ...parsed.data, id: crypto.randomUUID() }],
       }
+    })
+  },
+
+  updateStop(id: string, stopId: string, input: TripStopInput): Promise<Trip> {
+    return changeTrip(id, (trip) => {
+      const index = findStopIndex(trip, stopId)
+      const maximumDay = tripDuration(trip.startDate, trip.endDate)
+      const parsed = createTripStopSchema(maximumDay).safeParse(input)
+      if (!parsed.success) throw new Error(parsed.error.issues[0].message)
+
+      const stops = [...trip.stops]
+      stops[index] = { ...parsed.data, id: stopId }
+      return { ...trip, stops }
+    })
+  },
+
+  deleteStop(id: string, stopId: string): Promise<Trip> {
+    return changeTrip(id, (trip) => {
+      findStopIndex(trip, stopId)
+      return { ...trip, stops: trip.stops.filter((stop) => stop.id !== stopId) }
+    })
+  },
+
+  moveStop(id: string, stopId: string, direction: -1 | 1): Promise<Trip> {
+    return changeTrip(id, (trip) => {
+      const index = findStopIndex(trip, stopId)
+      const target = index + direction
+      if ((direction !== -1 && direction !== 1) || target < 0 || target >= trip.stops.length) {
+        throw new Error('Неможливо перемістити зупинку за межі маршруту.')
+      }
+
+      const stops = [...trip.stops]
+      ;[stops[index], stops[target]] = [stops[target], stops[index]]
+      return { ...trip, stops }
     })
   },
 
