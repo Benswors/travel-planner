@@ -1,6 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { tripRepository } from '../repositories/tripRepository'
-import type { TripInput } from '../types/trip'
+import type { Trip, TripInput } from '../types/trip'
 
 export const tripKeys = {
   list: ['trips', 'list'] as const,
@@ -33,6 +33,21 @@ export function useSaveTrip(id?: string) {
       : tripRepository.create(input),
     onSuccess: async (trip) => {
       queryClient.setQueryData(tripKeys.detail(trip.id), trip)
+      await queryClient.invalidateQueries({ queryKey: tripKeys.list })
+    },
+  })
+}
+
+export function useDeleteTrip(id: string) {
+  const queryClient = useQueryClient()
+
+  return useMutation({
+    mutationFn: () => tripRepository.delete(id),
+    onSuccess: async () => {
+      queryClient.setQueryData(tripKeys.detail(id), null)
+      queryClient.setQueryData<Trip[]>(tripKeys.list, (trips) =>
+        trips?.filter((trip) => trip.id !== id),
+      )
       await queryClient.invalidateQueries({ queryKey: tripKeys.list })
     },
   })

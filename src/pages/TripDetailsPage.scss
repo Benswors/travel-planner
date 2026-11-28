@@ -1,0 +1,13 @@
+.trip-details {
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 24px;
+  }
+
+  &__empty {
+    margin-top: 24px;
+    color: #586780;
+  }
+}

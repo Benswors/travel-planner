@@ -1,0 +1,15 @@
+.trip-delete {
+  &__actions {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 22px;
+  }
+
+  &__error {
+    margin-top: 14px;
+    color: #b93847;
+    font-size: 0.875rem;
+  }
+}
