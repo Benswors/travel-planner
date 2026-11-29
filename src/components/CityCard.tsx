@@ -34,7 +34,11 @@ export default function CityCard({ city }: CityCardProps) {
       </p>
 
       <div className="city-card__actions">
-        <Link className="button" to={`/destinations/${city.id}`}>
+        <Link
+          className="button"
+          to={`/destinations/${city.id}`}
+          aria-label={`Детальніше про місто: ${city.name}`}
+        >
           Детальніше
         </Link>
         <AddStopButton city={city} />

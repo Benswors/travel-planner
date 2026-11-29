@@ -38,7 +38,11 @@ export default function TripStopForm({
   const pending = busy || isSubmitting
 
   return (
-    <form noValidate onSubmit={handleSubmit((input) => onSubmit(tripId, input))}>
+    <form
+      aria-busy={pending || undefined}
+      noValidate
+      onSubmit={handleSubmit((input) => onSubmit(tripId, input))}
+    >
       <fieldset className="trip-form__fields" disabled={pending}>
         <label className="field">
           <span className="field__label">Подорож</span>
@@ -60,6 +64,7 @@ export default function TripStopForm({
             render={({ field }) => (
               <CityPicker
                 value={field.value}
+                inputRef={field.ref}
                 initialCity={initialCity}
                 onChange={field.onChange}
                 onBlur={field.onBlur}

@@ -1,3 +1,5 @@
+import RouteContent from './RouteContent'
+import RouteFocus from './RouteFocus'
 import { Send } from 'lucide-react'
 import { Link, NavLink, Outlet } from 'react-router'
 
@@ -37,8 +39,11 @@ export default function AppLayout() {
         </div>
       </header>
 
-      <main id="main-content" className="app__main">
-        <Outlet />
+      <main id="main-content" className="app__main" tabIndex={-1}>
+        <RouteContent>
+          <Outlet />
+          <RouteFocus />
+        </RouteContent>
       </main>
 
       <footer className="footer">

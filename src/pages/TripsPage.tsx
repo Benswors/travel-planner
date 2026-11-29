@@ -1,3 +1,4 @@
+import RouteContent from '../components/RouteContent'
 import { Link, Outlet, useLocation } from 'react-router'
 import { useTrips } from '../queries/trips'
 import RequestState from '../components/RequestState'
@@ -38,7 +39,9 @@ export default function TripsPage() {
           linkLabel="Обрати місто"
         />
       ))}
-      <Outlet />
+      <RouteContent>
+        <Outlet />
+      </RouteContent>
     </div>
   )
 }

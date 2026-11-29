@@ -1,3 +1,4 @@
+import type { Ref } from 'react'
 import type { City } from '../types/city'
 import { useEffect, useId, useState } from 'react'
 import { useCities } from '../queries/cities'
@@ -6,12 +7,15 @@ import RequestState from './RequestState'
 interface CityPickerProps {
   value: number
   initialCity?: City
+  inputRef?: Ref<HTMLInputElement>
   error?: string
   onChange: (id: number) => void
   onBlur: () => void
 }
 
-export default function CityPicker({ value, initialCity, error, onChange, onBlur }: CityPickerProps) {
+export default function CityPicker({
+  value, initialCity, inputRef, error, onChange, onBlur,
+}: CityPickerProps) {
   const id = useId()
   const [search, setSearch] = useState('')
   const [query, setQuery] = useState('')
@@ -31,7 +35,11 @@ export default function CityPicker({ value, initialCity, error, onChange, onBlur
         <input
           className="field__input"
           type="search"
+          ref={inputRef}
           value={search}
+          onBlur={onBlur}
+          aria-invalid={!!error}
+          aria-describedby={error ? `${id}-error` : undefined}
           placeholder="Наприклад, Прага"
           onChange={(event) => { setSearch(event.target.value); onChange(0) }}
         />

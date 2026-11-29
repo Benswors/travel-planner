@@ -44,6 +44,7 @@ export default function DestinationsPage() {
 
   return (
     <>
+      <title>Міста | Travel Planner</title>
       <section className="hero">
         <div className="container">
           <h1 className="hero__title">Сплануй свою наступну подорож</h1>

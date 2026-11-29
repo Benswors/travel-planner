@@ -1,12 +1,14 @@
+import { lazy } from 'react'
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router'
 import AppLayout from './components/AppLayout'
-import CityDetailsPage from './pages/CityDetailsPage'
-import DestinationsPage from './pages/DestinationsPage'
-import NotFoundPage from './pages/NotFoundPage'
-import SavedPage from './pages/SavedPage'
-import TripDetailsPage from './pages/TripDetailsPage'
-import TripsPage from './pages/TripsPage'
-import TripFormDialog from './components/TripFormDialog'
+
+const CityDetailsPage = lazy(() => import('./pages/CityDetailsPage'))
+const DestinationsPage = lazy(() => import('./pages/DestinationsPage'))
+const NotFoundPage = lazy(() => import('./pages/NotFoundPage'))
+const SavedPage = lazy(() => import('./pages/SavedPage'))
+const TripDetailsPage = lazy(() => import('./pages/TripDetailsPage'))
+const TripsPage = lazy(() => import('./pages/TripsPage'))
+const TripFormDialog = lazy(() => import('./components/TripFormDialog'))
 
 export default function App() {
   return (

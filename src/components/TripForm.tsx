@@ -38,7 +38,12 @@ export default function TripForm({
   const pending = busy || isSubmitting
 
   return (
-    <form className="trip-form" noValidate onSubmit={handleSubmit(onSubmit)}>
+    <form
+      className="trip-form"
+      aria-busy={pending || undefined}
+      noValidate
+      onSubmit={handleSubmit(onSubmit)}
+    >
       <fieldset className="trip-form__fields" disabled={pending}>
         <label className="field">
           <span className="field__label" id={`${prefix}-name-label`}>

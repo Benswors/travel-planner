@@ -17,10 +17,18 @@ export default function TripCard({ trip }: TripCardProps) {
         {formatTripDate(trip.startDate)} — {formatTripDate(trip.endDate)}
       </p>
       <div className="city-card__actions">
-        <Link className="button button--primary" to={`/trips/${trip.id}`}>
+        <Link
+          className="button button--primary"
+          to={`/trips/${trip.id}`}
+          aria-label={`Відкрити подорож: ${trip.name}`}
+        >
           Відкрити
         </Link>
-        <Link className="button" to={`/trips/${trip.id}/edit`}>
+        <Link
+          className="button"
+          to={`/trips/${trip.id}/edit`}
+          aria-label={`Редагувати подорож: ${trip.name}`}
+        >
           Редагувати
         </Link>
         <DeleteTripButton trip={trip} />

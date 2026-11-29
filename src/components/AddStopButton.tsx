@@ -76,7 +76,12 @@ export default function AddStopButton({ city, tripId }: AddStopButtonProps) {
 
   return (
     <>
-      <button className="button button--primary" type="button" onClick={() => setIsOpen(true)}>
+      <button
+        className="button button--primary"
+        type="button"
+        aria-label={city ? `До подорожі: ${city.name}` : 'Додати зупинку'}
+        onClick={() => setIsOpen(true)}
+      >
         <Plus size={17} aria-hidden="true" />
         {city ? 'До подорожі' : 'Додати зупинку'}
       </button>
