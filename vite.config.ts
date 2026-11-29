@@ -8,6 +8,7 @@ export default defineConfig(({ mode }) => {
   }
 
   return {
+    base: '/travel-planner/',
     plugins: [react()],
     define: Object.fromEntries(
       Object.entries(env).map(([name, value]) => [

@@ -12,7 +12,14 @@ const navigation = [
 export default function AppLayout() {
   return (
     <div className="app">
-      <a className="app__skip-link" href="#main-content">
+      <a
+        className="app__skip-link"
+        href="#main-content"
+        onClick={(event) => {
+          event.preventDefault()
+          document.getElementById('main-content')?.focus()
+        }}
+      >
         Перейти до вмісту
       </a>
 

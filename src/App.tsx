@@ -1,5 +1,5 @@
 import { lazy } from 'react'
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router'
+import { HashRouter, Navigate, Route, Routes } from 'react-router'
 import AppLayout from './components/AppLayout'
 
 const CityDetailsPage = lazy(() => import('./pages/CityDetailsPage'))
@@ -12,7 +12,7 @@ const TripFormDialog = lazy(() => import('./components/TripFormDialog'))
 
 export default function App() {
   return (
-    <BrowserRouter>
+    <HashRouter>
       <Routes>
         <Route element={<AppLayout />}>
           <Route index element={<Navigate to="/destinations" replace />} />
@@ -27,6 +27,6 @@ export default function App() {
           <Route path="*" element={<NotFoundPage />} />
         </Route>
       </Routes>
-    </BrowserRouter>
+    </HashRouter>
   )
 }
