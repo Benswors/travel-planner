@@ -30,14 +30,10 @@ export default function TripFormDialog() {
       busy={save.isPending}
       onClose={close}
     >
-      {tripId && (trip.isPending || trip.isError) ? (
-        <RequestState
-          isPending={trip.isPending}
-          isPaused={trip.fetchStatus === 'paused'}
-          onRetry={() => { void trip.refetch() }}
-          loadingMessage="Отримуємо дані подорожі."
-        />
-      ) : tripId && !trip.data ? (
+      {tripId && (
+        <RequestState query={trip} loadingMessage="Отримуємо дані подорожі." />
+      )}
+      {(!tripId || trip.data !== undefined) && (tripId && !trip.data ? (
         <EmptyState
           title="Подорож не знайдено"
           description="Її могли видалити. Повернися до списку подорожей."
@@ -53,7 +49,7 @@ export default function TripFormDialog() {
           onSubmit={submit}
           onCancel={close}
         />
-      )}
+      ))}
     </Dialog>
   )
 }

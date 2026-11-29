@@ -12,6 +12,8 @@ export function useTrips() {
     queryKey: tripKeys.list,
     queryFn: () => tripRepository.getAll(),
     staleTime: 0,
+    networkMode: 'always',
+    retry: false,
   })
 }
 
@@ -21,6 +23,8 @@ export function useTrip(id?: string) {
     queryFn: () => tripRepository.getById(id ?? ''),
     enabled: !!id,
     staleTime: 0,
+    networkMode: 'always',
+    retry: false,
   })
 }
 
@@ -28,6 +32,7 @@ export function useSaveTrip(id?: string) {
   const queryClient = useQueryClient()
 
   return useMutation({
+    networkMode: 'always',
     mutationFn: (input: TripInput) => id
       ? tripRepository.update(id, input)
       : tripRepository.create(input),
@@ -42,6 +47,7 @@ export function useDeleteTrip(id: string) {
   const queryClient = useQueryClient()
 
   return useMutation({
+    networkMode: 'always',
     mutationFn: () => tripRepository.delete(id),
     onSuccess: async () => {
       queryClient.setQueryData(tripKeys.detail(id), null)
@@ -57,6 +63,7 @@ export function useAddStop() {
   const queryClient = useQueryClient()
 
   return useMutation({
+    networkMode: 'always',
     mutationFn: ({ tripId, input }: { tripId: string; input: TripStopInput }) =>
       tripRepository.addStop(tripId, input),
     onSuccess: async (trip) => {
@@ -75,6 +82,7 @@ export function useChangeStop(tripId: string) {
   const queryClient = useQueryClient()
 
   return useMutation({
+    networkMode: 'always',
     mutationFn: (change: StopChange) => {
       switch (change.type) {
         case 'update':

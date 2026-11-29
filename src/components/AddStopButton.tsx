@@ -23,7 +23,7 @@ function AddStopDialog({ city, tripId, onClose }: AddStopButtonProps & { onClose
   const navigate = useNavigate()
   const [createdTripId, setCreatedTripId] = useState<string>()
   const busy = add.isPending || create.isPending
-  const hasNoTrips = trips.isSuccess && trips.data.length === 0
+  const hasNoTrips = trips.data?.length === 0
 
   async function createTrip(input: TripInput) {
     try {
@@ -46,14 +46,8 @@ function AddStopDialog({ city, tripId, onClose }: AddStopButtonProps & { onClose
       busy={busy}
       onClose={onClose}
     >
-      {trips.isPending || trips.isError ? (
-        <RequestState
-          isPending={trips.isPending}
-          isPaused={trips.fetchStatus === 'paused'}
-          onRetry={() => { void trips.refetch() }}
-          loadingMessage="Отримуємо список подорожей."
-        />
-      ) : hasNoTrips ? (
+      <RequestState query={trips} loadingMessage="Отримуємо список подорожей." />
+      {trips.data !== undefined && (hasNoTrips ? (
         <TripForm
           busy={create.isPending}
           error={create.error?.message}
@@ -72,7 +66,7 @@ function AddStopDialog({ city, tripId, onClose }: AddStopButtonProps & { onClose
           onSubmit={addStop}
           onCancel={onClose}
         />
-      )}
+      ))}
     </Dialog>
   )
 }

@@ -25,14 +25,8 @@ export default function TripsPage() {
       {typeof notice === 'string' && (
         <p className="trip-list__notice" role="status">{notice}</p>
       )}
-      {trips.isPending || trips.isError ? (
-        <RequestState
-          isPending={trips.isPending}
-          isPaused={trips.fetchStatus === 'paused'}
-          onRetry={() => { void trips.refetch() }}
-          loadingMessage="Отримуємо список подорожей."
-        />
-      ) : trips.data.length ? (
+      <RequestState query={trips} loadingMessage="Отримуємо список подорожей." />
+      {trips.data !== undefined && (trips.data.length ? (
         <div className="city-grid">
           {trips.data.map((trip) => <TripCard key={trip.id} trip={trip} />)}
         </div>
@@ -43,7 +37,7 @@ export default function TripsPage() {
           linkTo="/destinations"
           linkLabel="Обрати місто"
         />
-      )}
+      ))}
       <Outlet />
     </div>
   )

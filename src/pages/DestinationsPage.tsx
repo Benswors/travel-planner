@@ -37,10 +37,10 @@ export default function DestinationsPage() {
   const visibleCities = filteredCities.slice((page - 1) * pageSize, page * pageSize)
 
   useEffect(() => {
-    if (citiesQuery.isSuccess && requestedPage !== page) {
+    if (citiesQuery.data !== undefined && requestedPage !== page) {
       changePage(page, true)
     }
-  }, [citiesQuery.isSuccess, requestedPage, page, changePage])
+  }, [citiesQuery.data, requestedPage, page, changePage])
 
   return (
     <>
@@ -70,19 +70,14 @@ export default function DestinationsPage() {
             <p className="destinations__count" role="status">
               {citiesQuery.isPending
                 ? 'Завантаження…'
-                : citiesQuery.isError
+                : citiesQuery.data === undefined
                   ? 'Дані недоступні'
                   : `Знайдено: ${filteredCities.length}`}
             </p>
           </div>
 
-          {citiesQuery.isPending || citiesQuery.isError ? (
-            <RequestState
-              isPending={citiesQuery.isPending}
-              isPaused={citiesQuery.fetchStatus === 'paused'}
-              onRetry={() => { void citiesQuery.refetch() }}
-            />
-          ) : visibleCities.length ? (
+          <RequestState query={citiesQuery} />
+          {citiesQuery.data !== undefined && (visibleCities.length ? (
             <div className="city-grid">
               {visibleCities.map((city) => (
                 <CityCard key={city.id} city={city} />
@@ -95,9 +90,9 @@ export default function DestinationsPage() {
               linkTo="/destinations"
               linkLabel="Скинути фільтри"
             />
-          )}
+          ))}
 
-          {citiesQuery.isSuccess && (
+          {citiesQuery.data !== undefined && (
             <Pagination
               page={page}
               totalPages={totalPages}

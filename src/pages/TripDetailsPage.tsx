@@ -19,14 +19,8 @@ export default function TripDetailsPage() {
   return (
     <div className="container page">
       <Link className="city-details__back" to="/trips">Мої подорожі</Link>
-      {tripQuery.isPending || tripQuery.isError ? (
-        <RequestState
-          isPending={tripQuery.isPending}
-          isPaused={tripQuery.fetchStatus === 'paused'}
-          onRetry={() => { void tripQuery.refetch() }}
-          loadingMessage="Отримуємо дані подорожі."
-        />
-      ) : trip ? (
+      <RequestState query={tripQuery} loadingMessage="Отримуємо дані подорожі." />
+      {trip !== undefined && (trip ? (
         <>
           <PageHeader
             title={trip.name}
@@ -69,7 +63,7 @@ export default function TripDetailsPage() {
           linkTo="/trips"
           linkLabel="До подорожей"
         />
-      )}
+      ))}
     </div>
   )
 }

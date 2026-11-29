@@ -18,27 +18,26 @@ export default function CityDetailsPage() {
   const notFound = cityQuery.error instanceof HttpError
     && cityQuery.error.status === 404
 
-  if (!invalidId && !notFound && (cityQuery.isPending || cityQuery.isError)) {
+  if (!invalidId && !notFound && city === undefined) {
     return (
       <div className="container page">
         <Link className="city-details__back" to="/destinations">
           До міст
         </Link>
         <RequestState
-          isPending={cityQuery.isPending}
-          isPaused={cityQuery.fetchStatus === 'paused'}
-          onRetry={() => { void cityQuery.refetch() }}
+          query={cityQuery}
         />
       </div>
     )
   }
 
-  if (city) {
+  if (city && !notFound) {
     return (
       <div className="container page">
         <Link className="city-details__back" to="/destinations">
           До міст
         </Link>
+        <RequestState query={cityQuery} />
         <PageHeader
           title={city.name}
           description={[city.country, city.region].filter(Boolean).join(' · ')}

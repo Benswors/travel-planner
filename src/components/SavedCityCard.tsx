@@ -13,7 +13,14 @@ export default function SavedCityCard({ cityId }: SavedCityCardProps) {
   const city = useCity(cityId)
   const removeCity = useSavedCitiesStore((state) => state.removeCity)
 
-  if (city.data) return <CityCard city={city.data} />
+  if (city.data) {
+    return (
+      <div>
+        <RequestState query={city} />
+        <CityCard city={city.data} />
+      </div>
+    )
+  }
 
   const notFound = city.error instanceof HttpError && city.error.status === 404
 
@@ -26,9 +33,7 @@ export default function SavedCityCard({ cityId }: SavedCityCardProps) {
         />
       ) : (
         <RequestState
-          isPending={city.isPending}
-          isPaused={city.fetchStatus === 'paused'}
-          onRetry={() => { void city.refetch() }}
+          query={city}
         />
       )}
       {city.isError && (

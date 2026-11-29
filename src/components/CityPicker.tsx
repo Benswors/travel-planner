@@ -16,7 +16,8 @@ export default function CityPicker({ value, initialCity, error, onChange, onBlur
   const [search, setSearch] = useState('')
   const [query, setQuery] = useState('')
   const cities = useCities(query, '')
-  const waiting = search.trim() !== query || cities.isPending
+  const debouncing = search.trim() !== query
+  const waiting = debouncing || cities.isPending
 
   useEffect(() => {
     const timer = setTimeout(() => setQuery(search.trim()), 300)
@@ -35,13 +36,10 @@ export default function CityPicker({ value, initialCity, error, onChange, onBlur
           onChange={(event) => { setSearch(event.target.value); onChange(0) }}
         />
       </label>
-      {cities.isError ? (
-        <RequestState
-          isPending={false}
-          isPaused={cities.fetchStatus === 'paused'}
-          onRetry={() => { void cities.refetch() }}
-        />
-      ) : (
+      {!debouncing && (
+        <RequestState query={cities} loadingMessage="Шукаємо міста для маршруту." />
+      )}
+      {(debouncing || cities.data !== undefined) && (
         <label className="field">
           <span className="field__label" id={`${id}-label`}>Місто</span>
           <select
@@ -54,7 +52,7 @@ export default function CityPicker({ value, initialCity, error, onChange, onBlur
             aria-invalid={!!error}
             aria-describedby={error ? `${id}-error` : undefined}
           >
-            <option value={0}>{waiting ? 'Завантаження…' : 'Обери місто'}</option>
+            <option value={0}>{waiting ? 'Пошук міст…' : 'Обери місто'}</option>
             {initialCity && value === initialCity.id
               && !cities.data?.some((city) => city.id === initialCity.id) && (
               <option value={initialCity.id}>{initialCity.name}, {initialCity.country}</option>

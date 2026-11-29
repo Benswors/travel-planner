@@ -18,14 +18,9 @@ export default function RouteStop({ trip, stop, index }: RouteStopProps) {
     <article className="route-stop">
       <span className="route-stop__number">{index + 1}</span>
       <div className="route-stop__content">
-        {city.data ? (
+        <RequestState query={city} />
+        {city.data && (
           <h3><Link to={`/destinations/${city.data.id}`}>{city.data.name}, {city.data.country}</Link></h3>
-        ) : (
-          <RequestState
-            isPending={city.isPending}
-            isPaused={city.fetchStatus === 'paused'}
-            onRetry={() => { void city.refetch() }}
-          />
         )}
         <p>День {stop.day}</p>
         {stop.note && <p className="route-stop__note">{stop.note}</p>}

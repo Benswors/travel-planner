@@ -16,15 +16,26 @@ export async function withTripDatabase<T>(
     throw new Error('Браузер не підтримує локальне сховище подорожей.')
   }
 
-  const database = await openDB<PlannerDatabase>('travel-planner', 1, {
-    upgrade(db) {
-      db.createObjectStore('trips', { keyPath: 'id' })
-    },
-  })
+  let database: IDBPDatabase<PlannerDatabase> | undefined
 
   try {
+    database = await openDB<PlannerDatabase>('travel-planner', 1, {
+      upgrade(db) {
+        db.createObjectStore('trips', { keyPath: 'id' })
+      },
+    })
+
     return await action(database)
+  } catch (error) {
+    if (error instanceof DOMException) {
+      const message = error.name === 'QuotaExceededError'
+        ? 'У браузері недостатньо місця для збереження подорожі.'
+        : 'Локальне сховище недоступне. Перевір дозволи браузера і повтори спробу.'
+      throw new Error(message, { cause: error })
+    }
+
+    throw error
   } finally {
-    database.close()
+    database?.close()
   }
 }

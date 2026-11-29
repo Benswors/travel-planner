@@ -60,14 +60,8 @@ export default function CityWeather({ city }: CityWeatherProps) {
         прогноз ще недоступний.
       </p>
 
-      {forecast.isPending || forecast.isError ? (
-        <RequestState
-          isPending={forecast.isPending}
-          isPaused={forecast.fetchStatus === 'paused'}
-          onRetry={() => { void forecast.refetch() }}
-          loadingMessage="Отримуємо прогноз погоди."
-        />
-      ) : forecast.data.length === 0 ? (
+      <RequestState query={forecast} loadingMessage="Отримуємо прогноз погоди." />
+      {forecast.data !== undefined && (forecast.data.length === 0 ? (
         <EmptyState
           title="Прогноз недоступний"
           description="Для цього міста немає погодних даних."
@@ -95,7 +89,7 @@ export default function CityWeather({ city }: CityWeatherProps) {
             )
           })}
         </div>
-      )}
+      ))}
 
       <a
         className="city-weather__source"
